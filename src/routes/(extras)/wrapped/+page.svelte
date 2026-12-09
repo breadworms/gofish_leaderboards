@@ -1,16 +1,16 @@
 <script lang="ts">
     import "../../../extras.css";
     import { page } from "$app/state";
-    import Meta from "$lib/Meta.svelte";
-    import type { WrappedUser } from "$lib/2025/preprocess";
-    import Wrapped from "$lib/2025/Wrapped.svelte";
-    import IntroductionSummary from "$lib/2025/IntroductionSummary.svelte";
-    import SizeSummary from "$lib/2025/SizeSummary.svelte";
-    import FrequencySummary from "$lib/2025/FrequencySummary.svelte";
-    import RaritySummary from "$lib/2025/RaritySummary.svelte";
-    import GeneralSummary from "$lib/2025/GeneralSummary.svelte";
-    import ClosingSummary from "$lib/2025/ClosingSummary.svelte";
-    import { dev } from "$app/environment";
+    import Meta from "#lib/Meta.svelte";
+    import type { WrappedUser } from "#lib/2025/preprocess.ts";
+    import Wrapped from "#lib/2025/Wrapped.svelte";
+    import IntroductionSummary from "#lib/2025/IntroductionSummary.svelte";
+    import SizeSummary from "#lib/2025/SizeSummary.svelte";
+    import FrequencySummary from "#lib/2025/FrequencySummary.svelte";
+    import RaritySummary from "#lib/2025/RaritySummary.svelte";
+    import GeneralSummary from "#lib/2025/GeneralSummary.svelte";
+    import ClosingSummary from "#lib/2025/ClosingSummary.svelte";
+    import { dev } from "$app/env";
 
     async function getData(): Promise<WrappedUser> {
         const id = page.url.searchParams.get("id");

@@ -1,10 +1,10 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
-    import { replaceState } from "$app/navigation";
+    import { browser } from "$app/env";
+    import { goto } from "$app/navigation";
     import { page } from "$app/state";
-    import { USER_MAP } from "$lib";
-    import Meta from "$lib/Meta.svelte";
-    import UserProfile from "$lib/UserProfile.svelte";
+    import { USER_MAP } from "#lib";
+    import Meta from "#lib/Meta.svelte";
+    import UserProfile from "#lib/UserProfile.svelte";
 
     const userParam = browser
         ? (new URLSearchParams(location.search)).get("user")?.toLowerCase()
@@ -21,7 +21,7 @@
         user = value.toLowerCase();
         let url = new URL(location.href);
         url.searchParams.set("user", user);
-        replaceState(url, page.state);
+        goto(url, { shallow: true, replace: true, state: page.state });
     }
 
     let timeout: number | undefined;

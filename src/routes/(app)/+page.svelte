@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { replaceState } from "$app/navigation";
+    import { goto } from "$app/navigation";
     import { page } from "$app/state";
-    import Leaderboards from "$lib/Leaderboards.svelte";
-    import Meta from "$lib/Meta.svelte";
+    import Leaderboards from "#lib/Leaderboards.svelte";
+    import Meta from "#lib/Meta.svelte";
     import { onMount } from "svelte";
 
     let selected = $state("global");
@@ -21,7 +21,7 @@
         let search = new URLSearchParams(location.search);
         search.set("channel", this.value);
         url.search = search.toString();
-        replaceState(url, page.state);
+        goto(url, { shallow: true, replace: true, state: page.state });
 
         localStorage.setItem("channel", this.value);
     }

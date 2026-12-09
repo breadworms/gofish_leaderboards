@@ -1,4 +1,4 @@
-// place files you want to import through the `$lib` alias in this folder.
+// place files you want to import through the `#lib` alias in this folder.
 
 /** user login -> id map */
 export const USER_MAP: Promise<Map<string, number>> = fetch(

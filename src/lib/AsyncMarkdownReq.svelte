@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { dev } from "$app/environment";
-    import { USER_MAP } from "$lib";
+    import { dev } from "$app/env";
+    import { USER_MAP } from "#lib";
     import { slide } from "svelte/transition";
     import { marked, Renderer } from "marked";
     import twemoji from "@twemoji/api";
@@ -26,22 +26,24 @@
         return res.text();
     }
 
-    let markedRenderer = USER_MAP.then((map) => {
+    const getRenderer = USER_MAP.then((map) => {
         const renderer = new Renderer();
 
-        renderer.text = twemoji.parse;
+        renderer.text = function({ text }) {
+            return twemoji.parse(text);
+        };
 
         if (profileLinks) {
-            renderer.tablecell = function(content, flags) {
+            renderer.tablecell = function({ header, text, tokens }) {
                 // TODO: modify the html
                 // const parser = new DOMParser()
-                // const doc = parser.parseFromString(content, "text/html")
-                const elem = flags.header ? "th" : "td";
-                let maybeLogin = content.trim().replace(/\*$/, "");
+                // const doc = parser.parseFromString(token.text, "text/html")
+                const type = header ? "th" : "td";
+                const maybeLogin = text.trim().replace(/\*$/, "");
                 if (map.get(maybeLogin)) {
-                    content = `<a href="/profile/?user=${maybeLogin}">${content}</a>`;
+                    return `<${type}><a href="/profile/?user=${maybeLogin}">${text}</a></${type}>`;
                 }
-                return `<${elem}>${content}</${elem}>`;
+                return `<${type}>${this.parser.parseInline(tokens)}</${type}>`;
             }
         }
 
@@ -49,7 +51,7 @@
     });
 </script>
 
-{#await Promise.all([request(url), markedRenderer])}
+{#await Promise.all([request(url), getRenderer])}
     <div>Loading...</div>
 {:then [resp, renderer]}
     <div in:slide={{ duration: 250 }}>

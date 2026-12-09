@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { Component } from "svelte";
     import type { WrappedUser } from "./preprocess";
-    import ParticleOverlay from "$lib/ParticleOverlay.svelte";
+    import ParticleOverlay from "#lib/ParticleOverlay.svelte";
 
     interface Props {
         data: WrappedUser;
