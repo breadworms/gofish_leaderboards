@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+@layer base {
+    .fish {
+        @apply inline-block max-w-12.5;
+    }
+}
